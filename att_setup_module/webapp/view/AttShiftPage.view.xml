@@ -1,0 +1,62 @@
+<mvc:View controllerName="attsetupmodule.controller.AttShiftPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core">
+    <Page id="shiftPage" title="{i18n>title}" showHeader="false" class="TopHeader">
+
+    <tnt:ToolHeader id="tableToolHeader" class="shiftCardTopHeader sapUiTinyMargin">
+        <core:Icon src="sap-icon://calendar"  size="1.5rem" class="sapUiTinyMarginEnd shiftHeaderBadgeIcon" />
+        <VBox>
+            <Title text="Shift Master (AttShift)" class = "shiftMainTitle"/>
+            <Text text="Configure working shifts and attendance timing" />
+            <layoutData>
+                <OverflowToolbarLayoutData priority="Disappear" />
+            </layoutData>
+        </VBox>
+        <ToolbarSpacer />
+        <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreatePress" class="shiftCreateBtn"/>
+        <Button text="Edit" icon="sap-icon://edit" press=".onEditPress" class="shiftEditBtn"/>
+        <Button icon="sap-icon://refresh" press=".onRefreshPress" />
+        <Button icon="sap-icon://download" press=".onDownloadPress" />
+    </tnt:ToolHeader>
+
+    <content>
+        <Table id="shiftsTable" class="sapUiTinyMargin shiftMasterTable" items="{shiftTableModel>/shiftsDataFromDB}" noDataText="No shifts found">
+            <columns>
+                <Column><Text text="Shift Name" /></Column>
+                <Column><Text text="Start Time" /></Column>
+                <Column><Text text="End Time" /></Column>
+                <Column><Text text="Break(min)" /></Column>
+                <Column><Text text="Grace(min)" /></Column>
+                <Column><Text text="Cross Midnight" /></Column>
+                <Column><Text text="Status" /></Column>
+                <Column><Text text="Actions" /></Column>
+                <Column><Text text="Delete" /></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{shiftTableModel>ShiftName}" />
+                        <Text text="{shiftTableModel>StartTime}" />
+                        <Text text="{shiftTableModel>EndTime}" />
+                        <Text text="{shiftTableModel>BreakTime}" />
+                        <Text text="{shiftTableModel>GraceTime}" />
+                        <ObjectStatus
+                            text="{= Number(${shiftTableModel>CrossMidnight}) === 1 ? 'Yes' : 'No' }"
+                            state="{= Number(${shiftTableModel>CrossMidnight}) === 1 ? 'Success' : 'Error' }"
+                            inverted="true" />
+                        <ObjectStatus
+                            text="{= Number(${shiftTableModel>isActive}) === 1 ? 'Active' : 'InActive' }"
+                            state="{= Number(${shiftTableModel>isActive}) === 1 ? 'Success' : 'Error' }"
+                            inverted="true" />
+                        <Button icon="sap-icon://edit" press=".onEditBtnPress" />
+                        <Button icon="sap-icon://delete" press=".onDeleteBtnPress" type="Transparent" tooltip="Delete" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </content>
+
+    </Page>
+</mvc:View>

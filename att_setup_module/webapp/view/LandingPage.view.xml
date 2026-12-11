@@ -1,0 +1,14 @@
+<mvc:View controllerName="attsetupmodule.controller.LandingPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="landingPage">
+
+    <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Attendance Setup"
+		subheader="Subtitle" press=".press" frameType="TwoByHalf">
+		<TileContent >
+			<ImageContent src="sap-icon://arrow-right" />
+		</TileContent>
+	</GenericTile>
+
+    </Page>
+</mvc:View>

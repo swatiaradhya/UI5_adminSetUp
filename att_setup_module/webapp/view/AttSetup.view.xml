@@ -1,0 +1,54 @@
+<mvc:View controllerName="attsetupmodule.controller.AttSetup"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <Page id="page" title="{i18n>title}" class="TopHeader" >
+
+
+    <SplitContainer
+        id="SplitCont"
+        initialDetail="attShiftView"
+        initialMaster="adminMaster">
+
+            <masterPages>
+            <Page
+                id="adminMaster"
+                showHeader="false" 
+                class="setupSidebarCard"
+                backgroundDesign= "List">
+
+                <OverflowToolbar class="setupSidebarHeader">
+                    <core:Icon src="sap-icon://action-settings" color="#FFFFFF" />
+                    <Title text="Setup Tables" level="H4" class="WhiteText" />
+                </OverflowToolbar>
+
+
+                <List class="setupSidebarList" itemPress=".onListItemPress" mode="SingleSelectMaster">
+                    <StandardListItem title="{i18n>sideBarmenu1}" icon="sap-icon://calendar" custom:to="attShiftView" description="Shift Master" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu2}" icon="sap-icon://shield" custom:to="attPolicyView" description="Attendance policy: geofence and face thresholds" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu3}" icon="sap-icon://task" custom:to="attShiftView" description="Allowed attendance methods per policy" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu4}" icon="sap-icon://map" custom:to="attShiftView" description="Branch coordinates and radius" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu5}" icon="sap-icon://group" custom:to="attShiftView" description="Employee to shift, policy and branch mapping" type="Active"/>
+                </List>
+            </Page>
+        </masterPages>
+        
+        <detailPages >
+        
+            <mvc:XMLView id="attShiftView" viewName="attsetupmodule.view.AttShiftPage" />
+           <!-- <mvc:XMLView id="attPolicyView" viewName="com.sap.attmodule.empatt.view.AttPolicyPage" /> -->
+        
+        </detailPages>
+        
+    </SplitContainer>
+     <footer>
+        <Bar class="attFooterBar">
+            <contentLeft>
+                <Text text="© 2026 Kalpavriksha" />
+            </contentLeft>
+        </Bar>
+    </footer>
+
+    </Page>
+</mvc:View>
