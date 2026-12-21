@@ -1,0 +1,90 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog
+        class="customDialog"
+        id="branchGeofenceDialog"
+        contentWidth="650px"
+        draggable="true"
+        resizable="true">
+
+         <!-- Custom Dark Navy Header with Close 'X' Button -->
+        <customHeader>
+            <Bar class="dialogHeader">
+                <contentLeft>
+                    <Title text="{= ${geofenceFormModel>/GeofenceID} ? 'Edit Branch Geofence' : 'Create Branch Geofence' }" class="dialogTitle" />
+                </contentLeft>
+                <contentRight>
+                    <Button icon="sap-icon://decline" type="Transparent" press=".onCancelGeofenceDialog" class="dialogCloseBtn" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <!-- Full-Width Top Field: Branch Name + Optional Current Location Button -->
+            <f:SimpleForm
+                editable="true"
+                layout="ColumnLayout"
+                columnsXL="1" columnsL="1" columnsM="1"
+                labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12">
+                <f:content>
+                    <Label text="Branch Code" required="true" />
+                    <Input
+                        value="{geofenceFormModel>/BranchCode}"
+                        placeholder="KA004"
+                        fieldGroupIds="requiredGeofenceField"
+                        liveChange=".onInputChange" />
+                </f:content>
+            </f:SimpleForm>
+
+            <!-- 2-Column Grid -->
+            <f:SimpleForm
+                editable="true"
+                layout="ColumnLayout"
+                columnsXL="2" columnsL="2" columnsM="2"
+                labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12">
+                <f:content>
+                    <!-- Left Column -->
+                    
+                    <Label text="Latitude" required="true" />
+                    <Input
+                        type="Number"
+                        value="{geofenceFormModel>/Latitude}"
+                        placeholder="e.g. 12.9716"
+                        fieldGroupIds="requiredGeofenceField"
+                        liveChange=".onInputChange" />
+
+                    <Label text="Radius (meters)" required="true" />
+                    <Input
+                        type="Number"
+                        value="{geofenceFormModel>/RadiusM}"
+                        placeholder="e.g. 150"
+                        fieldGroupIds="requiredGeofenceField"
+                        liveChange=".onInputChange" />
+
+                    <!-- Right Column -->
+                    
+                    <Label text="Longitude" required="true" />
+                    <Input
+                        type="Number"
+                        value="{geofenceFormModel>/Longitude}"
+                        placeholder="e.g. 77.5946"
+                        fieldGroupIds="requiredGeofenceField"
+                        liveChange=".onInputChange" />
+
+                    <Label text="Active" />
+                    <Switch state="{geofenceFormModel>/IsActive}" customTextOn="Yes" customTextOff="No" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button class="saveBtn" text="{= ${geofenceFormModel>/GeofenceID} ? 'Update' : 'Save' }" type="Emphasized" press=".onSaveGeofence" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelGeofenceDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

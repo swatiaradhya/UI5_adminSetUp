@@ -4,7 +4,7 @@
     xmlns:f="sap.ui.layout.form">
 
     <Dialog
-        class="shiftCustomDialog"
+        class="customDialog"
         id="shiftFormDialog"
         contentWidth="650px"
         draggable="true"
@@ -12,12 +12,12 @@
 
          <!-- Custom Dark Navy Header with Close 'X' Button -->
         <customHeader>
-            <Bar class="shiftDialogHeader">
+            <Bar class="dialogHeader">
                 <contentLeft>
-                    <Title text="{= ${shiftFormModel>/ShiftID} ? 'Edit Shift' : 'Create Shift' }" class="shiftDialogTitle" />
+                    <Title text="{= ${shiftFormModel>/ShiftID} ? 'Edit Shift' : 'Create Shift' }" class="dialogTitle" />
                 </contentLeft>
                 <contentRight>
-                    <Button icon="sap-icon://decline" type="Transparent" press=".onCancelShiftDialog" class="shiftDialogCloseBtn" />
+                    <Button icon="sap-icon://decline" type="Transparent" press=".onCancelShiftDialog" class="dialogCloseBtn" />
                 </contentRight>
             </Bar>
         </customHeader>
@@ -31,6 +31,8 @@
                 <f:content>
                     <Label text="Shift Name" required="true" />
                     <Input
+                        type="Text"
+                        maxLength="100"
                         value="{shiftFormModel>/ShiftName}"
                         placeholder="Enter shift name"
                         fieldGroupIds="requiredShiftField"
@@ -49,13 +51,14 @@
                     <TimePicker
                         value="{shiftFormModel>/StartTime}"
                         valueFormat="HH:mm"
-                        displayFormat="hh:mm a"
+                        displayFormat="HH:mm"
                         fieldGroupIds="requiredShiftField"
                         change=".onInputChange" />
 
                     <Label text="Break Time (minutes)" required="true" />
                     <Input
                         type="Number"
+                        placeholder="Enter break time in minutes (e.g., 30)"
                         value="{shiftFormModel>/BreakTime}"
                         fieldGroupIds="requiredShiftField"
                         liveChange=".onInputChange" />
@@ -68,13 +71,14 @@
                     <TimePicker
                         value="{shiftFormModel>/EndTime}"
                         valueFormat="HH:mm"
-                        displayFormat="hh:mm a"
+                        displayFormat="HH:mm"
                         fieldGroupIds="requiredShiftField"
                         change=".onInputChange" />
 
                     <Label text="Grace Time (minutes)" required="true" />
                     <Input
                         type="Number"
+                        placeholder="Enter grace time in minutes (e.g., 10)"
                         value="{shiftFormModel>/GraceTime}"
                         fieldGroupIds="requiredShiftField"
                         liveChange=".onInputChange" />
@@ -86,7 +90,7 @@
         </content>
 
         <beginButton>
-            <Button class="shiftSaveBtn" text="{= ${shiftFormModel>/ShiftID} ? 'Update' : 'Save' }" type="Emphasized" press=".onSaveShiftDialog" />
+            <Button class="saveBtn" text="{= ${shiftFormModel>/ShiftID} ? 'Update' : 'Save' }" type="Emphasized" press=".onSaveShiftDialog" />
         </beginButton>
         <endButton>
             <Button text="Cancel" press=".onCancelShiftDialog" />

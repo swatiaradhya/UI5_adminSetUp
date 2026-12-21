@@ -1,0 +1,64 @@
+
+<mvc:View
+    controllerName="attsetupmodule.controller.AttEmployeeShiftPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt">
+
+    <Page id="empShiftDetailPage" showHeader="false">
+        <tnt:ToolHeader id="empShiftToolHeader" class="CardTopHeader sapUiTinyMargin">
+            <core:Icon src="sap-icon://group" size="1.5rem" class="headerBadgeIcon sapUiTinyMarginEnd" />
+            <VBox>
+                <Title text="Employee Shift Mapping (AttEmployeeShift)" class = "mainTitle"/>
+                <Text text="Map employees to shifts, attendance policies, and branch geofences" class="mainSubTitle"/>
+                <layoutData>
+                    <OverflowToolbarLayoutData priority="Disappear" />
+                </layoutData>
+            </VBox>
+
+            <ToolbarSpacer />
+
+            <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreateEmpShiftPress" class="createBtn">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button>
+            <!-- <Button icon="sap-icon://refresh" tooltip="Refresh" press=".onRefreshEmpShiftPress">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button> -->
+            <Button icon="sap-icon://download" tooltip="Download CSV" press=".onDownloadEmpShiftPress">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button>
+        </tnt:ToolHeader>
+
+        <content>
+            <Table id="empShiftTable" items="{empShiftTableModel>/empShiftsFromDB}" class="masterTable sapUiTinyMargin" noDataText="No employee shift mappings found.">
+                <columns>
+                   <Column><Text text="Employee ID" /></Column>
+                    <Column><Text text="Shift ID" /></Column>
+                    <Column><Text text="Policy ID" /></Column>
+                    <Column><Text text="Branch Code" /></Column>
+                    <Column><Text text="Valif From" /></Column>
+                    <Column><Text text="Valif To" /></Column>
+                   
+                    <Column><Text text="Actions" /></Column>
+                    <Column><Text text="Delete" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{empShiftTableModel>EmployeeID}" />
+                            <Text text="{empShiftTableModel>ShiftID}" />
+                            <Text text="{empShiftTableModel>PolicyID}" /> 
+                            <Text text="{empShiftTableModel>BranchCode}" /> 
+                            <Text text="{empShiftTableModel>ValidFrom}" />  
+                            <Text text="{empShiftTableModel>ValidTo}" />                             
+                           
+                            <Button icon="sap-icon://edit" press=".onEditEmpShiftBtnPress" />
+                            <Button icon="sap-icon://delete" press=".onDeleteEmpShiftBtnPress" type="Transparent" tooltip="Delete" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

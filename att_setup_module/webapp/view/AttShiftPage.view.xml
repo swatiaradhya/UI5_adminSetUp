@@ -5,24 +5,36 @@
     xmlns:core="sap.ui.core">
     <Page id="shiftPage" title="{i18n>title}" showHeader="false" class="TopHeader">
 
-    <tnt:ToolHeader id="tableToolHeader" class="shiftCardTopHeader sapUiTinyMargin">
-        <core:Icon src="sap-icon://calendar"  size="1.5rem" class="sapUiTinyMarginEnd shiftHeaderBadgeIcon" />
+    <tnt:ToolHeader id="tableToolHeader" class="CardTopHeader sapUiTinyMargin">
+        <core:Icon src="sap-icon://calendar"  size="1.5rem" class="sapUiTinyMarginEnd headerBadgeIcon" />
+        
+            
         <VBox>
-            <Title text="Shift Master (AttShift)" class = "shiftMainTitle"/>
-            <Text text="Configure working shifts and attendance timing" />
+            <Title text="Shift Master (AttShift)" class="mainTitle"/>
+            <Text text="Configure working shifts and attendance timing" class="mainSubTitle" wrapping="true"/>
             <layoutData>
-                <OverflowToolbarLayoutData priority="Disappear" />
+                <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true"/>
             </layoutData>
+        
         </VBox>
         <ToolbarSpacer />
-        <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreatePress" class="shiftCreateBtn"/>
-        <Button text="Edit" icon="sap-icon://edit" press=".onEditPress" class="shiftEditBtn"/>
-        <Button icon="sap-icon://refresh" press=".onRefreshPress" />
-        <Button icon="sap-icon://download" press=".onDownloadPress" />
+        <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreatePress" class="createBtn">
+            <layoutData>
+                <OverflowToolbarLayoutData priority="NeverOverflow" />
+            </layoutData>
+        
+        </Button>
+       
+        <!-- <Button icon="sap-icon://refresh" press=".onRefreshPress" /> -->
+        <Button icon="sap-icon://download" press=".onDownloadPress" >
+        <layoutData>
+            <OverflowToolbarLayoutData priority="NeverOverflow" />
+        </layoutData>
+        </Button>
     </tnt:ToolHeader>
 
     <content>
-        <Table id="shiftsTable" class="sapUiTinyMargin shiftMasterTable" items="{shiftTableModel>/shiftsDataFromDB}" noDataText="No shifts found">
+        <Table id="shiftsTable" class="sapUiTinyMargin masterTable" items="{shiftTableModel>/shiftsDataFromDB}" noDataText="No shifts found">
             <columns>
                 <Column><Text text="Shift Name" /></Column>
                 <Column><Text text="Start Time" /></Column>

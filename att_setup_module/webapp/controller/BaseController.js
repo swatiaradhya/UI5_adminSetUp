@@ -2,8 +2,10 @@ sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/core/Fragment",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], function (Controller, Fragment, MessageToast, MessageBox) {
+    "sap/m/MessageBox",
+    "sap/ui/core/BusyIndicator",
+    "sap/ui/core/LabelEnablement"
+], function (Controller, Fragment, MessageToast, MessageBox,BusyIndicator,LabelEnablement) {
     "use strict";
 
     return Controller.extend("attsetupmodule.controller.BaseController", {
@@ -42,6 +44,17 @@ sap.ui.define([
             var bIsValid = true;
             var groupId = this.getView().getControlsByFieldGroupId(sGroupId);
             groupId.forEach(function (oControl) {
+
+                 // Skip internal hidden sub-controls that aren't rendered in the DOM
+                if (!oControl.getDomRef() || typeof oControl.setValueState !== "function") {
+                    return;
+                }
+
+                // Only validate actual Input, DatePicker, TimePicker, or Select controls
+                if (!oControl.isA("sap.m.InputBase") && !oControl.isA("sap.m.Select")) {
+                    return;
+                }
+
                 if (typeof oControl.setValueState !== "function") {
                     return;
                 }
@@ -49,16 +62,30 @@ sap.ui.define([
                 
                 if (typeof oControl.getValue === "function") { // for input field
                     vValue = oControl.getValue(); //getting input values
+                    console.log("validateFieldGroups inside if vValue",vValue)
                 }else if (typeof oControl.getSelectedKey === "function") { // for switch
                     vValue = oControl.getSelectedKey();
+                    console.log("validateFieldGroups inside else if vValue",vValue)
+
                 }
 
                 if (vValue !== null) {
                     if (String(vValue).trim() === "") {
+                        console.log("validateFieldGroups inside field is empty")
+                        var aLabels = LabelEnablement.getReferencingLabels(oControl);
+                         if (aLabels && aLabels.length > 0) {
+                            var fieldName =   sap.ui.getCore().byId(aLabels[0]).getText().replace(":", "").trim();
+                        }
+                        console.log("fieldName",fieldName);
                         oControl.setValueState("Error");
-                        oControl.setValueStateText("This field is required");
+                        if(fieldName !== undefined){
+                            oControl.setValueStateText(fieldName+" is required");
+                        }else{
+                            oControl.setValueStateText("This field is required");
+                        }
                         bIsValid = false;
                     } else {
+                        console.log("validateFieldGroups inside else")
                         oControl.setValueState("None");
                     }
                 }
@@ -100,9 +127,11 @@ sap.ui.define([
         },
 
         // 3. Common GET ajax call
-        loadTableData: function (sModelName, sArrayPath) {
+        loadTableData: function (tableName,sModelName, sArrayPath) {
+            console.log("inside loadTableData :",tableName,sModelName,sArrayPath);
+            BusyIndicator.show(0);
             var that = this;
-            var oDbConfig = that.DBdetails("Shift");
+            var oDbConfig = that.DBdetails(tableName);
             jQuery.ajax({
                 url: oDbConfig.url,
                 headers: oDbConfig.headers,
@@ -110,12 +139,16 @@ sap.ui.define([
                 contentType: "application/json",
                 dataType: "json",
                 success: function (vResponse) {
-                    
+                    console.log("inside loadTableData:success");
+
                     var aRows = vResponse.value || vResponse.data || (Array.isArray(vResponse) ? vResponse : []);
+                    console.log("inside loadTableData:aRows",tableName,aRows);
                     that.getView().getModel(sModelName).setProperty(sArrayPath, aRows);
+                    BusyIndicator.hide();
                 },
                 error: function (oError) {
                     MessageBox.error("Failed to load data: " + oError.statusText);
+                    BusyIndicator.hide();
                 }
             });
         },
@@ -126,15 +159,18 @@ sap.ui.define([
                 MessageBox.error("Cannot delete: ID is missing.");
                 return;
             }
+
+           
             var oDbConfig = this.DBdetails(tableName);
             var oFilter = {};
             oFilter[sKeyField] = sId;
 
             MessageBox.confirm("Are you sure you want to delete '" + (sDisplayName || sId) + "'?", {
                 title: "Confirm Delete",
-                emphasizedAction: MessageBox.Action.CANCEL,
+                transparentAction: MessageBox.Action.CANCEL,
                 onClose: function (sAction) {
                     if (sAction === MessageBox.Action.OK) {
+                        BusyIndicator.show(0);
                         jQuery.ajax({
                             url: oDbConfig.url,
                             headers: oDbConfig.headers,
@@ -142,11 +178,14 @@ sap.ui.define([
                             contentType: "application/json",
                             data: JSON.stringify({ filters: oFilter }),
                             success: function () {
+                                BusyIndicator.hide();
                                 MessageToast.show("Deleted successfully!");
                                 if (fnOnSuccess) { fnOnSuccess(); }
+                                
                             },
                             error: function (oError) {
                                 MessageBox.error("Delete failed: " + oError.statusText);
+                                BusyIndicator.hide();
                             }
                         });
                     }

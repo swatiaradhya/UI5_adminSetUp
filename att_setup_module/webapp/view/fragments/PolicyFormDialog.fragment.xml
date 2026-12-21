@@ -1,0 +1,66 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Dialog
+        class="customDialog"
+        id="policyFormDialog"
+        contentWidth="650px"
+        draggable="true"
+        resizable="true">
+
+         <!-- Custom Dark Navy Header with Close 'X' Button -->
+        <customHeader>
+            <Bar class="dialogHeader">
+                <contentLeft>
+                    <Title text="{= ${policyFormModel>/PolicyID} ? 'Edit Policy' : 'Create Policy' }" class="dialogTitle" />
+                </contentLeft>
+                <contentRight>
+                    <Button icon="sap-icon://decline" type="Transparent" press=".onCancelPolicyDialog" class="dialogCloseBtn" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <f:SimpleForm editable="true" layout="ColumnLayout" columnsXL="1" columnsL="1" columnsM="1" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12">
+                <f:content>
+                    
+                    <Label text="Policy Name" required="true" />
+                    <Input value="{policyFormModel>/PolicyName}" placeholder="Enter policy name" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+                </f:content>
+            </f:SimpleForm>
+
+            <f:SimpleForm editable="true" layout="ColumnLayout" columnsXL="2" columnsL="2" columnsM="2" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12">
+                <f:content>
+                    
+                    <Label text="Geofence Radius (m)" required="true" />
+                    <Input type="Number" value="{policyFormModel>/GeofenceRadiusM}" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+
+                    <Label text="Face Auto Accept (%)" required="true" />
+                    <Input type="Number" value="{policyFormModel>/FaceAutoAcceptPct}" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+
+                    <Label text="Evidence Retention (Days)" required="true" />
+                    <Input type="Number" value="{policyFormModel>/EvidenceRetentionDays}" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+
+                    
+                    <Label text="GPS Accuracy (m)" required="true" />
+                    <Input type="Number" value="{policyFormModel>/MaxGpsAccuracyM}" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+
+                    <Label text="Face Review (%)" required="true" />
+                    <Input type="Number" value="{policyFormModel>/FaceReviewPct}" fieldGroupIds="requiredPolicyField" liveChange=".onInputChange" />
+
+                    <Label text="Active" />
+                    <Switch state="{policyFormModel>/IsActive}" customTextOn="Yes" customTextOff="No" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button class="saveBtn" text="{= ${policyFormModel>/PolicyID} ? 'Update' : 'Save' }" type="Emphasized" press=".onSavePolicy" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelPolicyDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

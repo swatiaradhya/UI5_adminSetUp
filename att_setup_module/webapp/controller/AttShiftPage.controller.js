@@ -3,8 +3,9 @@ sap.ui.define([
     "attsetupmodule/controller/BaseController",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], (Controller,BaseController,JSONModel,MessageToast,MessageBox) => {
+    "sap/m/MessageBox",
+    "sap/ui/core/BusyIndicator"
+], (Controller,BaseController,JSONModel,MessageToast,MessageBox,BusyIndicator) => {
     "use strict";
 
     return BaseController.extend("attsetupmodule.controller.AttShiftPage", {
@@ -46,7 +47,7 @@ sap.ui.define([
                 return;
             }
 
-            var that = this;
+            
             var inputData = this.getView().getModel("shiftFormModel").getData();
 
             console.log("inputData.ShiftName",inputData.ShiftName);
@@ -64,6 +65,8 @@ sap.ui.define([
             };
             var oDbConfig = this.DBdetails("Shift");
 
+            console.log("inputData.ShiftID",inputData.ShiftID);
+            BusyIndicator.show(0);
             //checking shiftID for POST/PUT operation
             if(inputData.ShiftID){
                 // Executing the PUT AJAX call
@@ -80,13 +83,16 @@ sap.ui.define([
                         }),
                     
                     success: function (oResponse) {
+                        BusyIndicator.hide();
                         console.log("inside Edit success",oResponse);
                         MessageToast.show("Edited Shift Details successfully!");
                         this.onRefreshPress();
                         this.onCancelShiftDialog();
                         
+                        
                     }.bind(this),
                     error: function (oError) {
+                        BusyIndicator.hide();
                         console.error("PUT failed:", oError);
                         console.error("Exact Server Error:", oError.responseText);
                         MessageBox.error("Server Error: " + oError.responseText);
@@ -105,13 +111,16 @@ sap.ui.define([
                                     
                     data: JSON.stringify({data:payload}),
                     success: function (oResponse) {
+                        BusyIndicator.hide();
                         console.log("inside post success",oResponse);
                         MessageToast.show("Saved Shift Details successfully!");
                         this.onRefreshPress();
                         this.onCancelShiftDialog();
                         
+                        
                     }.bind(this),
                     error: function (oError) {
+                        BusyIndicator.hide();
                         console.error("POST failed:", oError);
                         console.error("Exact Server Error:", oError.responseText);
                         MessageBox.error("Server Error: " + oError.responseText);
@@ -152,7 +161,7 @@ sap.ui.define([
 
         onRefreshPress: function () {
             console.log("inside onRefreshPress");
-            this.loadTableData("shiftTableModel", "/shiftsDataFromDB");
+            this.loadTableData("Shift","shiftTableModel", "/shiftsDataFromDB");
         },
 
         onCancelShiftDialog:function(){

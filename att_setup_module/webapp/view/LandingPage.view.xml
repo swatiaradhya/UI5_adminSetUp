@@ -4,7 +4,7 @@
     <Page id="landingPage">
 
     <GenericTile class="sapUiTinyMarginBegin sapUiTinyMarginTop tileLayout" header="Attendance Setup"
-		subheader="Subtitle" press=".press" frameType="TwoByHalf">
+		subheader="Subtitle" press=".press" frameType="OneByOne">
 		<TileContent >
 			<ImageContent src="sap-icon://arrow-right" />
 		</TileContent>

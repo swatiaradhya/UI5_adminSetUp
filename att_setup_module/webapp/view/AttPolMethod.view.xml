@@ -1,0 +1,63 @@
+<mvc:View
+    controllerName="attsetupmodule.controller.AttPolMethod"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt">
+
+    <Page id="policyMethodDetailPage" showHeader="false">
+        <tnt:ToolHeader id="policyMethodToolHeader" class="CardTopHeader sapUiTinyMargin">
+            <core:Icon src="sap-icon://task" size="1.5rem" class="headerBadgeIcon sapUiTinyMarginEnd" />
+            <VBox>
+                <Title text="Policy Methods (AttPolicyMethod)" class = "mainTitle"/>
+                <Text text="Allowed attendance capture methods per policy" class="mainSubTitle" wrapping="true"/>
+                <layoutData>
+                    <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true"/>
+                </layoutData>
+            </VBox>
+            <ToolbarSpacer />
+            <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreateMethodPress" class="createBtn">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button>
+            <!-- <Button icon="sap-icon://refresh" tooltip="Refresh" press=".onRefreshMethodPress">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button> -->
+            <Button icon="sap-icon://download" tooltip="Download CSV" press=".onDownloadMethodPress">
+                <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+            </Button>
+        </tnt:ToolHeader>
+       
+
+        
+        <content>
+            <Table id="policyMethodTable" items="{methodTableModel>/methodDataFromDB}" class="masterTable sapUiTinyMargin" noDataText="No policy methods configured.">
+                <columns>
+                    <Column><Text text="Method" /></Column>
+                    <Column><Text text="Required Location" /></Column>
+                    <Column><Text text="Required Evidance" /></Column>
+                    <Column><Text text="Fallback Method" /></Column>
+                    <Column><Text text="Status" /></Column>
+                    <Column><Text text="Actions" /></Column>
+                    <Column><Text text="Delete"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{methodTableModel>Method}" />
+                            <Text text="{= (${methodTableModel>RequiredLocation} === 1) ? 'YES' : 'NO' }" />
+                            <Text text="{= (${methodTableModel>RequiredEvidence} === 1) ? 'YES' : 'NO' }" />
+                            <Text text="{methodTableModel>FallbackMethod}" />
+                          
+                            <ObjectStatus
+                                text="{= (${methodTableModel>IsEnabled} === true || Number(${methodTableModel>IsEnabled}) === 1) ? 'Active' : 'Inactive' }"
+                                state="{= (${methodTableModel>IsEnabled} === true || Number(${methodTableModel>IsEnabled}) === 1) ? 'Success' : 'Error' }"
+                                inverted="true" />
+                            <Button icon="sap-icon://edit" press=".onEditPolicyMethodBtnPress" />
+                            <Button icon="sap-icon://delete" press=".onDeletePolicyMethodBtnPress" type="Transparent" tooltip="Delete" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

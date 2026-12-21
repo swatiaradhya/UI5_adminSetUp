@@ -1,7 +1,7 @@
 
 
 /* Dialog Container & Rounded Corners */
-.shiftCustomDialog.sapMDialog {
+.customDialog.sapMDialog {
     border-radius: 12px !important;
     overflow: hidden;
     box-shadow: 0 12px 32px #001F6D !important;
@@ -9,69 +9,69 @@
 }
 
 /* Dark Navy Header Bar */
-.shiftCustomDialog .shiftDialogHeader.sapMIBar {
+.customDialog .dialogHeader.sapMIBar {
     background: linear-gradient(90deg, #001F6D 0%, #143a7c 100%) !important;
     height: 3rem !important;
     padding: 0 0.75rem 0 1.25rem;
     box-shadow: none !important;
 }
 
-.shiftCustomDialog .shiftDialogTitle.sapMTitle {
+.customDialog .dialogTitle.sapMTitle {
     color: #ffffff !important;
     font-weight: 600 !important;
     font-size: 1.05rem !important;
     text-shadow: none !important;
 }
 
-.shiftCustomDialog .shiftDialogCloseBtn .sapMBtnInner {
+.customDialog .dialogCloseBtn .sapMBtnInner {
     background: transparent !important;
     border: none !important;
     color: #ffffff !important;
 }
 
-.shiftCustomDialog .shiftDialogCloseBtn .sapMBtnIcon {
+.customDialog .dialogCloseBtn .sapMBtnIcon {
     color: #ffffff !important;
 }
-.shiftCustomDialog .shiftDialogCloseBtn:hover .sapMBtnInner {
+.customDialog .dialogCloseBtn:hover .sapMBtnInner {
     background: rgba(255, 255, 255, 0.15) !important;
     border-radius: 6px;
 }
 /* Dialog Content Background */
-.shiftCustomDialog .sapMDialogSection {
+.customDialog .sapMDialogSection {
     background-color: #ffffff !important;
     padding: 0.5rem 0.75rem 0.25rem 0.75rem;
 }
 /* Bold Labels & Red Asterisk */
-.shiftCustomDialog .sapMLabel {
+.customDialog .sapMLabel {
     color: #001F6D !important;
     font-weight: 600 !important;
     font-size: 0.875rem !important;
     margin-bottom: 0.2rem;
 }
-.shiftCustomDialog .sapMLabelRequired::before {
+.customDialog .sapMLabelRequired::before {
     color: #e12d39 !important;
 }
 /* Rounded Inputs & TimePickers */
-.shiftCustomDialog .sapMInputBaseContentWrapper {
+.customDialog .sapMInputBaseContentWrapper {
     border-radius: 6px !important;
     border: 1px solid #cbd5e1 !important;
     background-color: #f8fafc !important;
     height: 2.25rem !important;
 }
 
-.shiftCustomDialog .sapMInputBaseContentWrapper:hover,
-.shiftCustomDialog .sapMFocus .sapMInputBaseContentWrapper {
+.customDialog .sapMInputBaseContentWrapper:hover,
+.customDialog .sapMFocus .sapMInputBaseContentWrapper {
     border-color: #1d4ed8 !important;
     background-color: #ffffff !important;
 }
 /* Footer Bar */
-.shiftCustomDialog .sapMDialogFooter .sapMIBar {
+.customDialog .sapMDialogFooter .sapMIBar {
     background-color: #ffffff !important;
     border-top: 1px solid #779ed1 !important;
    
 }
 /* Cancel Button (White with Blue Border) */
-.shiftCustomDialog .shiftCancelBtn .sapMBtnInner {
+.customDialog .shiftCancelBtn .sapMBtnInner {
     background-color: #ffffff !important;
     border: 1.5px solid #1d4ed8 !important;
     border-radius: 6px !important;
@@ -79,12 +79,12 @@
     height: 2.15rem !important;
 }
 
-.shiftCustomDialog .shiftCancelBtn .sapMBtnContent {
+.customDialog .shiftCancelBtn .sapMBtnContent {
     color: #102a43 !important;
     font-weight: 600 !important;
 }
 /* Save / Update Button (Warm Gold/Yellow) */
-.shiftCustomDialog .shiftSaveBtn .sapMBtnInner {
+.customDialog .saveBtn .sapMBtnInner {
     background: linear-gradient(180deg, #facc15 0%, #eab308 100%) !important;
     border: 1px solid #ca8a04 !important;
     border-radius: 6px !important;
@@ -92,13 +92,13 @@
     height: 2.15rem !important;
 }
 
-.shiftCustomDialog .shiftSaveBtn .sapMBtnContent {
+.customDialog .saveBtn .sapMBtnContent {
     color: #102a43 !important;
     font-weight: 700 !important;
     text-shadow: none !important;
 }
 
-.shiftCustomDialog .shiftSaveBtn:hover .sapMBtnInner {
+.customDialog .saveBtn:hover .sapMBtnInner {
     background: #eab308 !important;
 }
 
@@ -106,7 +106,7 @@
 
 
 /* Warm Gold "Create" Button */
-.shiftCreateBtn .sapMBtnInner {
+.createBtn .sapMBtnInner {
     background: linear-gradient(180deg, #facc15 0%, #eab308 100%) !important;
     border: 1px solid #ca8a04 !important;
     border-radius: 8px !important;
@@ -114,15 +114,15 @@
     padding: 0 0.9rem !important;
 }
 
-.shiftCreateBtn .sapMBtnContent,
-.shiftCreateBtn .sapMBtnIcon {
+.createBtn .sapMBtnContent,
+.createBtn .sapMBtnIcon {
     color: #0f172a !important;
     font-weight: 700 !important;
     text-shadow: none !important;
 }
 
 /* Soft Blue "Edit" Button */
-.shiftEditBtn .sapMBtnInner {
+/* .shiftEditBtn .sapMBtnInner {
     background-color: #dbeafe !important;
     border: 1px solid #93c5fd !important;
     border-radius: 8px !important;
@@ -134,24 +134,34 @@
 .shiftEditBtn .sapMBtnIcon {
     color: #1e3a8a !important;
     font-weight: 600 !important;
-}
+} */
 
-.shiftCardTopHeader {
+.CardTopHeader {
     background: linear-gradient(180deg, #eff6ff 0%, #e0ecff 100%);
     padding: 1rem 1.25rem;
+     box-sizing: border-box !important;
+    
+    min-height: 4rem !important;
     border-bottom: 1px solid #cbd5e1;
 }
-.shiftHeaderBadgeIcon {
-    background-color: #1e3a8a;
+.headerBadgeIcon {
+    background-color: #001F6D ;
     color: #ffffff !important;
     padding: 0.55rem;
     border-radius: 8px;
     font-size: 1.2rem !important;
 }
-.shiftMainTitle.sapMTitle {
-    color: #0f172a !important;
+.mainTitle.sapMTitle {
+    color: #001F6D !important;
     font-weight: 700 !important;
     font-size: 1.15rem !important;
+}
+
+.mainSubTitle.sapMText,
+.mainSubTitle.sapMLabel {
+    color: #001F6D !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
 }
 .setupSidebarCard {
     background-color: #ffffff;
@@ -193,24 +203,34 @@
 }
 
  /*TABLE STYLING */
-.shiftMasterTable .sapMListTblHeader {
+.masterTable .sapMListTblHeader {
     background-color: #dbeafe !important;
+    
 }
 
-.shiftMasterTable .sapMListTblHeaderCell .sapMText,
-.shiftMasterTable .sapMListTblHeaderCell .sapMLabel {
-    color: #0f172a !important;
-    font-weight: 700 !important;
+.masterTable .sapMListTblHeaderCell .sapMText,
+.masterTable .sapMListTblHeaderCell .sapMLabel {
+    color: #001F6D !important;
+    font-weight: 600 !important;
     font-size: 0.85rem !important;
+    
 }
 
-.shiftMasterTable .sapMLIB {
+/* Header row and individual column header cells */
+.masterTable .sapMListTblHeader,
+.masterTable .sapMListTblHeaderCell {
+    background-color: #f0f2ff !important;
+}
+
+
+.masterTable .sapMLIB {
+    
     background-color: #ffffff !important;
     border-bottom: 1px solid #e2e8f0 !important;
     height: 3rem !important;
 }
 
-.shiftMasterTable .sapMLIB:hover {
+.masterTable .sapMLIB:hover {
     background-color: #f8fafc !important;
 }
 
@@ -246,4 +266,28 @@
 .TopHeader > header .sapMBtnIcon,
 .TopHeader > header .sapUiIcon {
     color: #ffffff !important;
+}
+
+.setupSidebarList .sapMLIB .sapMSLITitle,
+.setupSidebarList .sapMLIB .sapMSLITitleOnly,
+.setupSidebarList .sapMLIB .sapMSLIImgIcon,
+.setupSidebarList .sapMLIB .sapUiIcon {
+    color: #001F6D  !important;
+    font-weight: 600 !important;
+}
+
+/* Subtitle (StandardListItem description) */
+.setupSidebarList .sapMLIB .sapMSLIDescription {
+    color: #001F6D !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+}
+
+/* for responsive */
+/* Apply custom narrow sidebar ONLY on Desktop */
+@media (min-width: 1024px) {
+    .setupSidebarCard,
+    .sapMSplitContainerMaster {
+        width: 18rem !important;
+    }
 }

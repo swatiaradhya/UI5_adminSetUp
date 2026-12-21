@@ -5,6 +5,22 @@
     xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
     <Page id="page" title="{i18n>title}" class="TopHeader" >
 
+     <!-- Custom Header with Hamburger Menu Button for Phone/Tablet -->
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button 
+                        id="btnMenuToggle"
+                        icon="sap-icon://menu2"
+                        tooltip="Toggle Menu"
+                        visible="{= !${device>/system/desktop} }"
+                        press=".onToggleSidebar" />
+                </contentLeft>
+                <contentMiddle>
+                    <Title text="{i18n>title}" />
+                </contentMiddle>
+            </Bar>
+        </customHeader>
 
     <SplitContainer
         id="SplitCont"
@@ -25,11 +41,11 @@
 
 
                 <List class="setupSidebarList" itemPress=".onListItemPress" mode="SingleSelectMaster">
-                    <StandardListItem title="{i18n>sideBarmenu1}" icon="sap-icon://calendar" custom:to="attShiftView" description="Shift Master" type="Active"/>
-                    <StandardListItem title="{i18n>sideBarmenu2}" icon="sap-icon://shield" custom:to="attPolicyView" description="Attendance policy: geofence and face thresholds" type="Active"/>
-                    <StandardListItem title="{i18n>sideBarmenu3}" icon="sap-icon://task" custom:to="attShiftView" description="Allowed attendance methods per policy" type="Active"/>
-                    <StandardListItem title="{i18n>sideBarmenu4}" icon="sap-icon://map" custom:to="attShiftView" description="Branch coordinates and radius" type="Active"/>
-                    <StandardListItem title="{i18n>sideBarmenu5}" icon="sap-icon://group" custom:to="attShiftView" description="Employee to shift, policy and branch mapping" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu1}" icon="sap-icon://calendar" custom:to="attShiftView" description="Configure working shifts and attendance timing" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu2}" icon="sap-icon://shield" custom:to="attPolicyView" description="Geofence and face thresholds" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu3}" icon="sap-icon://task" custom:to="attPolicyMethodView" description="Allowed attendance methods per policy" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu4}" icon="sap-icon://map" custom:to="branchGeofenceView" description="Branch coordinates and radius" type="Active"/>
+                    <StandardListItem title="{i18n>sideBarmenu5}" icon="sap-icon://group" custom:to="attEmpShiftView" description="Employee to shift, policy and branch mapping" type="Active"/>
                 </List>
             </Page>
         </masterPages>
@@ -37,7 +53,11 @@
         <detailPages >
         
             <mvc:XMLView id="attShiftView" viewName="attsetupmodule.view.AttShiftPage" />
-           <!-- <mvc:XMLView id="attPolicyView" viewName="com.sap.attmodule.empatt.view.AttPolicyPage" /> -->
+            <mvc:XMLView id="attPolicyView" viewName="attsetupmodule.view.AttPolicyPage" /> 
+            <mvc:XMLView id="attPolicyMethodView" viewName="attsetupmodule.view.AttPolMethod" /> 
+            <mvc:XMLView id="branchGeofenceView" viewName="attsetupmodule.view.BranchGeoPage" /> 
+            <mvc:XMLView id="attEmpShiftView" viewName="attsetupmodule.view.AttEmployeeShiftPage" /> 
+        
         
         </detailPages>
         

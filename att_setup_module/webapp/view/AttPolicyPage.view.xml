@@ -1,0 +1,69 @@
+<mvc:View
+    controllerName="attsetupmodule.controller.AttPolicyPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt">
+
+    <Page id="policyDetailPage" showHeader="false" class="TopHeader">
+
+        <tnt:ToolHeader id="policyToolHeader" class="CardTopHeader sapUiTinyMargin">
+            <core:Icon src="sap-icon://shield" size="1.5rem" class="headerBadgeIcon sapUiTinyMarginEnd" />
+            <VBox>
+                <Title text="Attendance Policy (AttPolicy)" class = "mainTitle"/>
+                <Text text="Attendance policy: geofence and face thresholds" class="mainSubTitle" wrapping="true"/>
+                <layoutData>
+                    <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true" />
+                </layoutData>
+            </VBox>
+            <ToolbarSpacer />
+            <Button text="Create" type="Emphasized" icon="sap-icon://add" press=".onCreatePolicyPress" class="createBtn">
+             <layoutData>
+                <OverflowToolbarLayoutData priority="NeverOverflow" />
+            </layoutData>
+        
+        </Button>
+            <!-- <Button icon="sap-icon://refresh" press=".onRefreshPress" /> -->
+            <Button icon="sap-icon://download" press=".onDownloadPress" >
+             <layoutData>
+                <OverflowToolbarLayoutData priority="NeverOverflow" />
+            </layoutData>
+            </Button>
+        </tnt:ToolHeader>
+       
+
+        <content>
+            <Table id="policyTable" items="{policyTableModel>/policyDataFromDB}" class="masterTable sapUiTinyMargin" noDataText="No policies found">
+                <columns>
+                    <Column><Text text="Policy Name" /></Column>
+                    <Column><Text text="Geofence Radius (m)" /></Column>
+                    <Column><Text text="GPS Accuracy (m)" /></Column>
+                    <Column><Text text="Face Auto Accept (%)" /></Column>
+                    <Column><Text text="Face Review (%)" /></Column>
+                    <Column><Text text="Evidence Retention (Days)" /></Column>
+                    <Column><Text text="Status" /></Column>
+                    <Column><Text text="Actions" /></Column>
+                    <Column><Text text="Delete" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{policyTableModel>PolicyName}" />
+                            <Text text="{policyTableModel>GeofenceRadiusM}" />
+                            <Text text="{policyTableModel>MaxGpsAccuracyM}" />
+                            <Text text="{policyTableModel>FaceAutoAcceptPct}" />
+                            <Text text="{policyTableModel>FaceReviewPct}" />
+                            <Text text="{policyTableModel>EvidenceRetentionDays}" />
+                            <ObjectStatus
+                                text="{= (${policyTableModel>IsActive} === true || Number(${policyTableModel>IsActive}) === 1) ? 'Active' : 'Inactive' }"
+                                state="{= (${policyTableModel>IsActive} === true || Number(${policyTableModel>IsActive}) === 1) ? 'Success' : 'Error' }"
+                                inverted="true" />
+                            <Button icon="sap-icon://edit" press=".onEditPolicyBtnPress" />
+                            <Button icon="sap-icon://delete" press=".onDeletePolicyBtnPress" type="Transparent" tooltip="Delete" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
