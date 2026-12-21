@@ -37,8 +37,8 @@
                     <Column><Text text="Shift ID" /></Column>
                     <Column><Text text="Policy ID" /></Column>
                     <Column><Text text="Branch Code" /></Column>
-                    <Column><Text text="Valif From" /></Column>
-                    <Column><Text text="Valif To" /></Column>
+                    <Column><Text text="Valid From" /></Column>
+                    <Column><Text text="Valid To" /></Column>
                    
                     <Column><Text text="Actions" /></Column>
                     <Column><Text text="Delete" /></Column>
