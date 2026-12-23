@@ -49,11 +49,13 @@
                     
                     <Label text="Start Time" required="true" />
                     <TimePicker
+                        id="shiftStartTime"
                         value="{shiftFormModel>/StartTime}"
                         valueFormat="HH:mm"
                         displayFormat="HH:mm"
                         fieldGroupIds="requiredShiftField"
-                        change=".onInputChange" />
+                        change=".onInputChange"
+                        liveChange=".onInputChange" />
 
                     <Label text="Break Time (minutes)" required="true" />
                     <Input
@@ -69,11 +71,13 @@
                     
                     <Label text="End Time" required="true" />
                     <TimePicker
+                        id="shiftEndTime"
                         value="{shiftFormModel>/EndTime}"
                         valueFormat="HH:mm"
                         displayFormat="HH:mm"
                         fieldGroupIds="requiredShiftField"
-                        change=".onInputChange" />
+                        change=".onInputChange"
+                        liveChange=".onInputChange" />
 
                     <Label text="Grace Time (minutes)" required="true" />
                     <Input

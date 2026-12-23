@@ -70,6 +70,55 @@ sap.ui.define([
                 }
 
                 if (vValue !== null) {
+
+                     // 2. Specific validation for TimePicker controls
+                    if (oControl.isA("sap.m.TimePicker")) {
+                        var sTimeValue = oControl.getValue().trim();
+                        var oStartPicker = this.byId("shiftStartTime");
+                        var oEndPicker = this.byId("shiftEndTime");
+
+                         if (!sTimeValue) {
+                            oControl.setValueState("Error");
+                            oControl.setValueStateText("Time is required.");
+                            return false;
+                        } 
+                        // Clear current field's empty error before cross-checking
+                        oControl.setValueState("None");
+
+                        if (oStartPicker && oEndPicker) {
+                            var oStartDate = oStartPicker.getDateValue();
+                            var oEndDate = oEndPicker.getDateValue();
+
+                             // Compare only when both times are filled
+                            if (oStartDate && oEndDate) {
+
+                                var iMinDiffMs = 8 * 60 * 60 * 1000; // 8 hours in milliseconds
+                                var iDiffMs = oEndDate.getTime() - oStartDate.getTime();
+                                if (oEndDate <= oStartDate) {
+                                    oEndPicker.setValueState("Error");
+                                    oEndPicker.setValueStateText("End time must be after start time.");
+                                    if (oControl === oEndPicker) {
+                                        bIsValid = false;
+                                    }
+                                    
+                                }else if(iDiffMs < iMinDiffMs){
+
+                                     oEndPicker.setValueState("Error");
+                                    oEndPicker.setValueStateText("End time must be at least 8 hours after start time.");
+                                    if (oControl === oEndPicker) {
+                                        bIsValid = false;
+                                    }
+
+                                } else {
+                                    oEndPicker.setValueState("None");
+                                }
+                            }
+                         }
+                       
+                        return bIsValid;
+                    }
+
+
                     if (String(vValue).trim() === "") {
                         console.log("validateFieldGroups inside field is empty")
                         var aLabels = LabelEnablement.getReferencingLabels(oControl);
@@ -89,7 +138,7 @@ sap.ui.define([
                         oControl.setValueState("None");
                     }
                 }
-            });
+            }.bind(this));
             return bIsValid;
         },
 
@@ -101,7 +150,7 @@ sap.ui.define([
             });
         },
 
-         // 2. Validation & Field Reset (Supports Input, TimePicker, DatePicker, Select, ComboBox)
+         // Validation & Field Reset (Supports Input, TimePicker, DatePicker, Select, ComboBox)
         onInputChange: function (oEvent) {
             var oControl = oEvent.getSource();
             var vVal = oEvent.getParameter("value"); 
@@ -113,7 +162,56 @@ sap.ui.define([
             }
             if (String(vVal).trim() !== "") {
                 oControl.setValueState("None");
+            }else{
+                 oControl.setValueState("Error");
+                 oControl.setValueStateText("This field is required.");
             }
+
+            // 2. TimePicker: check valid time + 8-hour difference immediately
+            if (oControl.isA("sap.m.TimePicker")) {
+                //var oFormat = sap.ui.core.format.DateFormat.getTimeInstance({ pattern: "hh:mm a" });
+                var oTimeDate = oControl.getDateValue();
+
+                // if (!oTimeDate) {
+                //     oControl.setValueState("Error");
+                //     oControl.setValueStateText("Please enter a valid time.");
+                //     return;
+                // }
+
+                oControl.setValueState("None");
+
+                var oStartPicker = this.byId("shiftStartTime");
+                var oEndPicker = this.byId("shiftEndTime");
+
+                if (!oStartPicker || !oEndPicker) {
+                    return ;
+                    
+                }
+
+                var oStartDate =  oStartPicker.getDateValue();
+                    var oEndDate = oEndPicker.getDateValue();
+                    if (oStartDate && oEndDate) {
+                        
+                        var aStart = oStartDate.getHours() * 60 + oStartDate.getMinutes();
+                        var aEnd = oEndDate.getHours() * 60 + oEndDate.getMinutes();
+                        var iDiff = aEnd - aStart;
+                        //var iMinDiffMs = 8 * 60 * 60 * 1000;
+                        if (iDiff < 480) {
+                            oEndPicker.setValueState("Error");
+                            oEndPicker.setValueStateText("End time must be at least 8 hours after start time.");
+                        } else {
+                            oEndPicker.setValueState("None");
+                        }
+                    }
+                
+                return;
+            
+            }
+        },
+
+        //custom validation for perticularinputs
+        _customValidation:function(oControl){
+
         },
 
         DBdetails:function(tableName){

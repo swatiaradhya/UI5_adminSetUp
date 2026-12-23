@@ -33,9 +33,20 @@
                     <!-- Left Column -->
                     
                     <Label text="Employee ID" required="true" />
-                    <Input value="{empShiftFormModel>/EmployeeID}" 
+
+                    <ComboBox
+                        selectedKey="{empShiftFormModel>/EmployeeID}" 
                         fieldGroupIds="requiredEmpShiftField" 
-                        liveChange=".onInputChange" />
+                        change=".onInputChange"
+                        showSecondaryValues= "true"
+                        filterSecondaryValues="true"
+                        items="{
+                            path: 'lookupModel>/empDetails',
+                            length: 100,
+                            sorter: { path: 'EmployeeName' }
+                        }">
+                        <core:ListItem key="{lookupModel>EmployeeID}" text="{lookupModel>EmployeeID}" additionalText = "{lookupModel>EmployeeName}"/>
+                    </ComboBox>
 
 
                     <Label text="Attendance Policy" required="true" />

@@ -15,7 +15,8 @@ sap.ui.define([
             this.getView().setModel(new JSONModel({
                 shifts: [],
                 policies: [],
-                branches: []
+                branches: [],
+                empDetails: []
             }), "lookupModel");
             this.onRefreshEmpShiftPress();
         },
@@ -40,6 +41,7 @@ sap.ui.define([
             that.loadTableData("Shift", "lookupModel", "/shifts");
             that.loadTableData("AttendancePolicy", "lookupModel", "/policies");
             that.loadTableData("BranchGeofence", "lookupModel", "/branches");
+            that.loadTableData("EmployeeDetails","lookupModel","/empDetails");
 
         },
 
